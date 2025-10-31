@@ -6,25 +6,24 @@ import CityForecast from "./components/CityForecast.jsx";
 function App() {
   const [selectedCity, setSelectedCity] = useState(null);
 
-  return(
-    <div className = "app">
+  return (
+    <div className="app">
       <h1> Weather Forecast</h1>
-      { !selectedCity ? (
+      {!selectedCity ? (
         <>
           <p>Please select a city</p>
-          <CityList onSelectCity={setSelectedCity()}/>
-          
+          <CityList onSelectCity={setSelectedCity} />
         </>
       ) : (
-        <CityForecast city={selectedCity} onBack={() => setSelectedCity(null)} />
-        
+        <>
+          <CityForecast
+            selectedCity={selectedCity}
+            onBack={() => setSelectedCity(null)}
+          />
+        </>
       )}
-      </div>
-
-      );
-    }
-
-      
-
+    </div>
+  );
+}
 
 export default App;
