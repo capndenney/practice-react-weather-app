@@ -1,21 +1,24 @@
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState } from "react"
+import weatherData from "../mockData/weatherData"
 
-export default function CityForecast({selectedCity}) {
-    
+export default function CityForecast({selectedCity, onBack}) {
+
+    const [ forecast, setForecast ] = useState()
+
     useEffect(() => {
-        fetch("../mockData/weatherData.js")
-            .then((response) => response.json())
-            .then((data) => (data)) //Need to name the actions of the anonymous function
-    }, [])
+        const obj = weatherData.find(city => city.cityKey === selectedCity)
+        // setForecast(weatherData[selectedCity])
+        setForecast(obj)
+    }, [selectedCity])
     
     return (
         <>
-            {selectedCity && <div>
+            {selectedCity && forecast && <div>
                 <h2>Forecast</h2>
-                <p>{selectedCity.summary}</p>
-                <p>{selectedCity.details}</p>
+                <p>{forecast.summary}</p>
+                <p>{forecast.details}</p>
             </div>}
-            {/* <button onClick={setSelectedCity(null)}> Back to City List</button>  */}
+            <button onClick={onBack}>Back to City List</button> 
         </>
     )
 }
